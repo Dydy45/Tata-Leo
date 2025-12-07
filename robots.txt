@@ -6,4 +6,4 @@ Disallow: /assets/
 Disallow: /mon_favicon/
 
 # Indique où trouver le sitemap
-Sitemap: https://tata-leo.com/sitemap.xml
+Sitemap: https://dydy45.github.io/Tata-Leo/sitemap.xml
