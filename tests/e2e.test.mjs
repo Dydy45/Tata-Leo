@@ -76,6 +76,9 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 800 }], ['mob
 
   test(`[${name}] accessibilité (axe-core, WCAG 2.1 AA)`, async (t) => {
     const { page } = await open(t, { viewport });
+    // Révéler les blocs animés pour que leurs contrastes soient réellement vérifiés
+    await page.evaluate(() => document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-visible')));
+    await page.waitForTimeout(700);
     await page.evaluate(axeSource);
     const result = await page.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] }));
     const summary = result.violations.map((v) => `${v.id} (${v.impact}) : ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`);
@@ -92,6 +95,32 @@ test('toutes les images se chargent (y compris le chargement différé)', async 
   const broken = await page.evaluate(() => [...document.images].filter((i) => !i.naturalWidth).map((i) => i.getAttribute('src')));
   assert.deepEqual(broken, []);
   assert.equal(await page.evaluate(() => document.querySelectorAll('.gallery img').length), 6);
+});
+
+test('animations : apparition au défilement, rien de caché en mode réduit ni sans JavaScript', async (t) => {
+  const opacity = (page) => page.evaluate(() => getComputedStyle(document.querySelector('#faq details')).opacity);
+  // Animations actives : la FAQ (bas de page) est masquée puis apparaît au défilement
+  const { page } = await open(t);
+  assert.equal(await opacity(page), '0');
+  await page.locator('#faq').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('#faq details')).opacity === '1');
+
+  // Moins d'animations demandé : tout est visible immédiatement, bandeau immobile
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+  t.after(() => ctx.close());
+  const reduced = await ctx.newPage();
+  await reduced.route(/supabase\.co/, (r) => r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json' }, body: '[]' }));
+  await reduced.goto(BASE, { waitUntil: 'networkidle' });
+  assert.equal(await opacity(reduced), '1');
+  assert.equal(await reduced.evaluate(() => getComputedStyle(document.querySelector('.marquee-track')).animationName), 'none');
+
+  // JavaScript désactivé : contenu visible, menu accessible
+  const noJs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  t.after(() => noJs.close());
+  const plain = await noJs.newPage();
+  await plain.goto(BASE, { waitUntil: 'load' });
+  assert.equal(await opacity(plain), '1');
+  assert.equal(await plain.locator('#site-nav a[href="#produits"]').isVisible(), true);
 });
 
 test('anti-XSS : un avis ou un article malveillant reste du texte', async (t) => {

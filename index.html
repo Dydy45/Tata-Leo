@@ -33,6 +33,8 @@
   <meta property="og:image:alt" content="Tata Léo – jus naturels, yaourts maison et bien-être made in Congo">
   <meta name="twitter:card" content="summary_large_image">
 
+  <link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/boot.js"></script>
 
@@ -122,7 +124,7 @@
       <div class="container hero-inner">
         <div class="hero-text">
           <p class="eyebrow">Fait main à Kinshasa</p>
-          <h1>Valoriser nos richesses, nourrir avec sens.</h1>
+          <h1>Valoriser nos <span class="hl">richesses</span>, nourrir avec sens.</h1>
           <p class="lead">Jus de fruits frais, yaourts crémeux et compléments à base de plantes locales, préparés avec soin pour votre bien-être.</p>
           <div class="hero-actions">
             <a class="btn btn-whatsapp" href="https://wa.me/243975412676?text=Bonjour%20Tata%20L%C3%A9o%2C%20j%E2%80%99aimerais%20passer%20une%20commande%20%F0%9F%99%82" target="_blank" rel="noopener noreferrer">
@@ -138,7 +140,10 @@
           </ul>
         </div>
         <div class="hero-media">
-          <img src="images/hero-1400.webp"
+          <img class="leaf leaf-1" src="images/feuille.svg" alt="" width="200" height="200">
+          <img class="leaf leaf-2" src="images/feuille.svg" alt="" width="200" height="200">
+          <p class="sticker" aria-hidden="true">100&nbsp;%<br>naturel</p>
+          <img class="hero-photo" src="images/hero-1400.webp"
                srcset="images/hero-700.webp 700w, images/hero-1400.webp 1400w"
                sizes="(min-width: 900px) 560px, 92vw"
                width="1400" height="933" fetchpriority="high"
@@ -147,15 +152,19 @@
       </div>
     </section>
 
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track"><span>Ananas</span><span>Mangue</span><span>Gingembre</span><span>Bissap</span><span>Yaourts maison</span><span>NutriSkin</span><span>Ananas</span><span>Mangue</span><span>Gingembre</span><span>Bissap</span><span>Yaourts maison</span><span>NutriSkin</span></div>
+    </div>
+
     <!-- PRODUITS -->
     <section id="produits" class="section">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head" data-reveal>
           <h2>Nos produits</h2>
           <p>Naturellement bons, préparés avec amour pour votre bien-être.</p>
         </header>
         <div class="cards">
-          <article class="product">
+          <article class="product tone-mango" data-reveal>
             <img src="images/produit-jus.webp" width="1000" height="666" loading="lazy" decoding="async"
                  alt="Trois bouteilles de jus naturels Tata Léo">
             <div class="product-body">
@@ -169,7 +178,7 @@
             </div>
           </article>
 
-          <article class="product">
+          <article class="product tone-milk" data-reveal>
             <img src="images/produit-yaourt.webp" width="1000" height="666" loading="lazy" decoding="async"
                  alt="Trois bouteilles de yaourt maison Tata Léo">
             <div class="product-body">
@@ -183,7 +192,7 @@
             </div>
           </article>
 
-          <article class="product product-featured" id="nutriskin">
+          <article class="product product-featured tone-leaf" id="nutriskin" data-reveal>
             <img src="images/nutriskin.webp" width="900" height="1200" loading="lazy" decoding="async"
                  alt="Sachets du complément alimentaire NutriSkin">
             <div class="product-body">
@@ -207,16 +216,16 @@
     </section>
 
     <!-- COMMENT COMMANDER -->
-    <section id="commander" class="section section-alt">
+    <section id="commander" class="section section-forest">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head" data-reveal>
           <h2>Commander, c’est simple</h2>
           <p>Pas de compte, pas de panier : tout se passe sur WhatsApp.</p>
         </header>
         <ol class="steps">
-          <li><span class="step-n" aria-hidden="true">1</span><h3>Choisissez</h3><p>Jus, yaourts ou NutriSkin : dites-nous ce qui vous fait envie.</p></li>
-          <li><span class="step-n" aria-hidden="true">2</span><h3>Confirmez</h3><p>Indiquez votre ville et votre quartier : nous confirmons disponibilité, prix final et livraison.</p></li>
-          <li><span class="step-n" aria-hidden="true">3</span><h3>Savourez</h3><p>Recevez vos produits frais, préparés avec soin, à Kinshasa ou à Lubumbashi.</p></li>
+          <li data-reveal><span class="step-n" aria-hidden="true">1</span><h3>Choisissez</h3><p>Jus, yaourts ou NutriSkin : dites-nous ce qui vous fait envie.</p></li>
+          <li data-reveal><span class="step-n" aria-hidden="true">2</span><h3>Confirmez</h3><p>Indiquez votre ville et votre quartier : nous confirmons disponibilité, prix final et livraison.</p></li>
+          <li data-reveal><span class="step-n" aria-hidden="true">3</span><h3>Savourez</h3><p>Recevez vos produits frais, préparés avec soin, à Kinshasa ou à Lubumbashi.</p></li>
         </ol>
         <p class="center">
           <a class="btn btn-whatsapp" href="https://wa.me/243975412676?text=Bonjour%20Tata%20L%C3%A9o%2C%20j%E2%80%99aimerais%20passer%20une%20commande%20%F0%9F%99%82" target="_blank" rel="noopener noreferrer">
@@ -228,8 +237,8 @@
 
     <!-- À PROPOS -->
     <section id="a-propos" class="section">
-      <div class="container about">
-        <img src="images/leo.webp" width="800" height="1000" loading="lazy" decoding="async"
+      <div class="container about" data-reveal>
+        <img class="about-photo" src="images/leo.webp" width="800" height="1000" loading="lazy" decoding="async"
              alt="Portrait de Tata Léo">
         <div>
           <h2>À propos de Tata Léo</h2>
@@ -237,14 +246,15 @@
           <p>Nous sublimons les trésors que la nature nous offre — fruits, plantes et bien plus encore — pour créer des produits authentiques, sains et inspirés.</p>
           <p>Chaque recette est un pont entre <strong>nos traditions locales</strong> et <strong>l’innovation artisanale</strong>, pensée pour le bien-être de toutes les générations.</p>
           <p>Tata Léo, c’est bien plus qu’un nom : c’est une vision, un engagement et une invitation à savourer le meilleur de chez nous.</p>
+          <p class="signature" aria-hidden="true">Tata Léo</p>
         </div>
       </div>
     </section>
 
     <!-- AVIS -->
-    <section id="temoignages" class="section section-alt">
+    <section id="temoignages" class="section section-sun">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head" data-reveal>
           <h2>Ce que disent nos clients</h2>
           <p>Ils ont goûté, ils ont aimé.</p>
         </header>
@@ -295,7 +305,7 @@
     <!-- GALERIE -->
     <section id="galerie" class="section">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head" data-reveal>
           <h2>Dans les coulisses</h2>
           <p>Suivez Tata Léo sur Instagram : <a href="https://www.instagram.com/tata_leo17" target="_blank" rel="noopener noreferrer">@tata_leo17</a></p>
         </header>
@@ -316,9 +326,9 @@
     </section>
 
     <!-- BLOG -->
-    <section id="blog" class="section section-alt">
+    <section id="blog" class="section section-sand">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head" data-reveal>
           <h2>Blog culinaire</h2>
           <p>Recettes et conseils autour des produits locaux.</p>
         </header>
@@ -330,20 +340,20 @@
     <!-- FAQ -->
     <section id="faq" class="section">
       <div class="container narrow">
-        <header class="section-head"><h2>Questions fréquentes</h2></header>
-        <details>
+        <header class="section-head" data-reveal><h2>Questions fréquentes</h2></header>
+        <details data-reveal>
           <summary>Comment commander ?</summary>
           <p>Cliquez sur « Commander sur WhatsApp », indiquez vos produits et votre quartier : Tata Léo confirme la disponibilité, le prix final et la livraison avec vous.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>Où livrez-vous ?</summary>
           <p>Nous livrons dans tout Kinshasa et à Lubumbashi. Précisez votre quartier sur WhatsApp pour confirmer le délai et les frais de livraison.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>Les jus sont-ils vraiment naturels ?</summary>
           <p>Oui : ananas, mangue, gingembre, bissap et autres fruits locaux, préparés de façon artisanale.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>NutriSkin remplace-t-il un traitement médical ?</summary>
           <p>Non. NutriSkin est un complément alimentaire : il ne remplace ni une alimentation variée ni un avis médical. En cas de grossesse, de traitement ou de maladie, demandez conseil à un professionnel de santé.</p>
         </details>

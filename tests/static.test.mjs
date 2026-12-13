@@ -131,12 +131,22 @@ test('sitemap, robots, manifest', () => {
   assert.ok(manifest.icons.some((i) => i.purpose === 'any'));
 });
 
-test('budget de poids : images ≤ 700 Ko au total, JS+CSS ≤ 60 Ko', () => {
+test('budget de poids : images ≤ 700 Ko, polices ≤ 120 Ko, HTML+CSS+JS ≤ 80 Ko', () => {
   const size = (dir, ext) => readdirSync(join(root, dir)).filter((f) => ext.test(f)).reduce((n, f) => n + statSync(join(root, dir, f)).size, 0);
-  const images = size('images', /\.(webp|jpg|png)$/);
+  const images = size('images', /\.(webp|jpg|png|svg)$/);
   assert.ok(images <= 700_000, `images : ${images} o`);
+  const fonts = size('fonts', /\.woff2$/);
+  assert.ok(fonts <= 120_000, `polices : ${fonts} o`);
   const code = size('js', /\.js$/) + size('css', /\.css$/) + statSync(join(root, 'index.html')).size;
-  assert.ok(code <= 60_000, `code : ${code} o`);
+  assert.ok(code <= 80_000, `code : ${code} o`);
+});
+
+test('polices locales déclarées et présentes', () => {
+  const css = read('css/style.css');
+  const urls = [...css.matchAll(/url\("\.\.\/(fonts\/[^"]+)"\)/g)].map((m) => m[1]);
+  assert.equal(urls.length, 3);
+  for (const f of urls) assert.ok(existsSync(join(root, f)), f);
+  for (const m of css.matchAll(/url\("\.\.\/(images\/[^"]+)"\)/g)) assert.ok(existsSync(join(root, m[1])), m[1]);
 });
 
 test('code JS : pas d\'innerHTML/eval/document.write', () => {

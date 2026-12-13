@@ -8,7 +8,8 @@ Publié par GitHub Pages : <https://dydy45.github.io/Tata-Leo/>
 
 ```
 index.html            Page unique (contenu, SEO, données structurées, CSP)
-css/style.css         Styles (aucune police ni icône externe)
+css/style.css         Styles et identité visuelle (voir docs/DESIGN.md)
+fonts/                Polices hébergées localement (Fredoka, Nunito, Pacifico – licence OFL)
 js/
   boot.js             Marque la page « JS actif » avant l'affichage
   main.js             Point d'entrée
@@ -19,12 +20,14 @@ js/
   testimonials.js     Avis clients + formulaire
   blog.js             Articles + fenêtre de lecture + liens partagés ?article=ID
   ui.js               Menu mobile, année du pied de page
-images/               Photos optimisées (WebP) + image de partage (og-image.jpg)
+  reveal.js           Apparition douce des blocs au défilement
+images/               Photos optimisées (WebP), image de partage, motif wax, vague, feuille (SVG)
 mon_favicon/          Icônes et manifest
 supabase/schema.sql   Règles de sécurité de la base (à exécuter une fois)
 scripts/              Outil d'optimisation d'images
 tests/                Tests automatiques
 docs/                 Documentation (voir ci-dessous)
+.claude/skills/       Skill de design ui-ux-pro-max (pour les sessions Claude Code)
 ```
 
 ## Documentation
@@ -32,6 +35,7 @@ docs/                 Documentation (voir ci-dessous)
 | Fichier | Contenu |
 |---|---|
 | [docs/SUPABASE.md](docs/SUPABASE.md) | **À faire une fois** : activer les règles de sécurité, modérer les avis, publier un article |
+| [docs/DESIGN.md](docs/DESIGN.md) | Identité visuelle : palette, typographie, formes, animations, usage du skill ui-ux-pro-max |
 | [docs/SECURITY.md](docs/SECURITY.md) | Modèle de sécurité, ce qui est protégé et comment |
 | [docs/AUDIT.md](docs/AUDIT.md) | Audit initial, ce qui a été corrigé, ce qui reste à décider |
 
@@ -54,9 +58,9 @@ npm test
 
 | Suite | Ce qu'elle vérifie |
 |---|---|
-| `static.test.mjs` | HTML valide, un seul `<h1>`, images avec `alt`/dimensions, CSP stricte, aucune ressource tierce, liens WhatsApp bien encodés, JSON-LD, sitemap/robots/manifest, budget de poids, absence d'`innerHTML` |
+| `static.test.mjs` | HTML valide, un seul `<h1>`, images avec `alt`/dimensions, CSP stricte, aucune ressource tierce, liens WhatsApp bien encodés, JSON-LD, sitemap/robots/manifest, prix et livraison, polices locales, budgets de poids, absence d'`innerHTML` |
 | `unit.test.mjs` | Fonctions pures de `js/format.js` (nettoyage HTML, URL d'image, dates, validation d'avis) |
-| `e2e.test.mjs` | Chromium bureau + mobile avec Supabase simulé : aucune erreur console, pas de débordement, accessibilité WCAG 2.1 AA (axe-core), toutes les images chargées, charge XSS neutralisée, blog, formulaire d'avis, anti-spam, Supabase en panne, menu mobile, poids de page |
+| `e2e.test.mjs` | Chromium bureau + mobile avec Supabase simulé : aucune erreur console, pas de débordement, accessibilité WCAG 2.1 AA (axe-core), toutes les images chargées, animations (et contenu visible sans JS ou en « réduire les animations »), charge XSS neutralisée, blog, formulaire d'avis, anti-spam, Supabase en panne, menu mobile, poids de page |
 
 Les tests tournent aussi automatiquement sur GitHub à chaque envoi (`.github/workflows/tests.yml`).
 
