@@ -1,122 +1,97 @@
-import { supabaseClient, OVERLAY_COLORS, CACHE_DURATION } from './config.js';
-import { formatDateISO, showNotification }          from './utils.js';
-import { showArticleInPanel }                       from './panel.js';
+import { fetchArticles } from './api.js';
+import { excerpt, formatDate, safeImageUrl, toParagraphs } from './format.js';
+import { el, icon, setStatus } from './dom.js';
 
-const container = document.querySelector('#blog-container');
-const template  = document.querySelector('#article-template');
-let cache = { data: null, time: 0 };
+let articles = [];
 
-export function initBlog() {
-  loadArticles();
-  supabaseClient
-    .channel('realtime_articles')
-    .on('postgres_changes',
-        { event: 'INSERT', schema: 'public', table: 'articles' },
-        ({ new: art }) => prependArticle(art))
-    .subscribe();
+const dialog = () => document.getElementById('article-dialog');
+const byId = (id) => articles.find((a) => String(a.id) === String(id));
 
-  container.addEventListener('click', async e => {
-    // Lire la suite
-    const btn = e.target.closest('.card__read-more');
-    if (btn) {
-      const card = btn.closest('.card');
-      const id   = Number(card.dataset.articleId);
-      if (!isNaN(id)) {
-        let article = cache.data.find(a => a.id === id)
-                   || (await fetchArticleById(id));
-        if (article) showArticleInPanel(article);
-      }
-      return;
+function articleUrl(id) {
+  const url = new URL(location.href);
+  url.search = `?article=${encodeURIComponent(id)}`;
+  url.hash = '';
+  return url.href;
+}
+
+function cardImage(article) {
+  const src = safeImageUrl(article.image_url);
+  return src
+    ? el('img', { src, alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' })
+    : el('div', { class: 'article-ph', 'aria-hidden': 'true' });
+}
+
+function card(article) {
+  const open = el('button', { class: 'link-btn', type: 'button', 'data-id': article.id },
+    'Lire la suite ', icon('i-arrow'));
+  return el('article', { class: 'article-card' },
+    cardImage(article),
+    el('div', { class: 'article-card-body' },
+      el('p', { class: 'article-meta' }, el('span', { text: String(article.categorie ?? '') }), ' ',
+        el('span', { text: formatDate(article.date_publication) })),
+      el('h3', { text: String(article.titre ?? '') }),
+      el('p', { text: excerpt(article.contenu) }),
+      open));
+}
+
+function openArticle(article, { push = true } = {}) {
+  const d = dialog();
+  const src = safeImageUrl(article.image_url);
+  d.querySelector('#article-media').replaceChildren(
+    ...(src ? [el('img', { src, alt: '', decoding: 'async', referrerpolicy: 'no-referrer' })] : []));
+  d.querySelector('#article-category').textContent = article.categorie ?? '';
+  d.querySelector('#article-date').textContent = formatDate(article.date_publication);
+  d.querySelector('#article-title').textContent = article.titre ?? '';
+  d.querySelector('#article-author').textContent = article.auteur ? `Par ${article.auteur}` : '';
+  d.querySelector('#article-body').replaceChildren(
+    ...toParagraphs(article.contenu).map((p) => el('p', { text: p })));
+  d.dataset.id = article.id;
+  if (!d.open) d.showModal();
+  d.scrollTop = 0;
+  if (push) history.replaceState(null, '', articleUrl(article.id));
+}
+
+async function share() {
+  const id = dialog().dataset.id;
+  const article = byId(id);
+  if (!article) return;
+  const url = articleUrl(id);
+  try {
+    if (navigator.share) await navigator.share({ title: article.titre, url });
+    else {
+      await navigator.clipboard.writeText(url);
+      const btn = document.getElementById('article-share');
+      const label = btn.lastChild.textContent;
+      btn.lastChild.textContent = ' Lien copié ✓';
+      setTimeout(() => { btn.lastChild.textContent = label; }, 2000);
     }
+  } catch { /* partage annulé par la personne : rien à faire */ }
+}
 
-    // Partage depuis la carte
-    const shareBtn = e.target.closest('.card-share-btn');
-    if (shareBtn) {
-      const card = shareBtn.closest('.card');
-      const id   = Number(card.dataset.articleId);
-      const article = cache.data.find(a => a.id === id);
-      if (!article) return;
-      // même logique que dans panel.js, on partage
-      const shareUrl = `${location.origin}${location.pathname}?article=${id}`;
-      if (navigator.share) {
-        navigator.share({ title: article.titre, url: shareUrl })
-          .catch(console.error);
-      } else {
-        navigator.clipboard.writeText(shareUrl)
-          .then(() => alert('Lien copié'))
-          .catch(console.error);
-      }
-      return;
-    }
+export async function initBlog() {
+  const list = document.getElementById('blog-list');
+  const status = document.getElementById('blog-status');
+  const d = dialog();
+
+  list.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-id]');
+    const article = btn && byId(btn.dataset.id);
+    if (article) openArticle(article);
   });
-}
+  document.getElementById('article-close').addEventListener('click', () => d.close());
+  document.getElementById('article-share').addEventListener('click', share);
+  d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); // clic sur l'arrière-plan
+  d.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.hash));
 
-async function fetchArticleById(id) {
-  const { data, error } = await supabaseClient
-    .from('articles').select('*').eq('id', id).single();
-  if (error) {
-    showNotification('Erreur fetch article','error');
-    return null;
+  try {
+    articles = await fetchArticles();
+    list.replaceChildren(...articles.map(card));
+    setStatus(status, articles.length ? '' : 'De nouvelles recettes arrivent bientôt.');
+    const wanted = new URLSearchParams(location.search).get('article'); // lien partagé
+    const target = wanted && byId(wanted);
+    if (target) openArticle(target, { push: false });
+  } catch {
+    list.replaceChildren();
+    setStatus(status, "Le blog n'est pas disponible pour le moment.");
   }
-  return data;
-}
-
-export async function loadArticles(force = false) {
-  if (!force && cache.data && Date.now() - cache.time < CACHE_DURATION) {
-    return renderArticles(cache.data);
-  }
-  const { data, error } = await supabaseClient
-    .from('articles')
-    .select('*')
-    .order('date_publication', { ascending: false });
-  if (error) return showNotification('Erreur chargement articles','error');
-  cache = { data, time: Date.now() };
-  renderArticles(data);
-}
-
-function renderArticles(list) {
-  container.innerHTML = '';
-  const frag = document.createDocumentFragment();
-  list.forEach((art, i) => {
-    const clone = template.content.cloneNode(true);
-
-    const card = clone.querySelector('.card');
-    card.dataset.articleId = art.id;
-
-    // Image
-    const img = clone.querySelector('img');
-    img.src = art.image_url || `https://picsum.photos/400/300?random=${art.id}`;
-
-    // Overlay color
-    const ov = clone.querySelector('.card__overlay');
-    ov.classList.replace(
-      'card__overlay--INDICATOR',
-      `card__overlay--${OVERLAY_COLORS[i % OVERLAY_COLORS.length]}`
-    );
-
-    // Métadonnées catégorie & date
-    const meta1 = clone.querySelectorAll('.card__meta li:nth-child(1) a')[0];
-    const meta2 = clone.querySelectorAll('.card__meta li:nth-child(2) a')[0];
-    meta1.innerHTML = `<i class="fa fa-tag"></i> ${art.categorie}`;
-    meta2.innerHTML = `<i class="fa fa-clock-o"></i> ${formatDateISO(art.date_publication)}`;
-
-    // Titre & excerpt
-    clone.querySelector('.card__title').textContent   = art.titre;
-    clone.querySelector('.card__excerpt').textContent = art.contenu.length > 150
-      ? art.contenu.slice(0,150).trim() + '…'
-      : art.contenu;
-
-    // Auteur & partage
-    const authorLink = clone.querySelectorAll('.card__meta--last li:nth-child(1) a')[0];
-    authorLink.innerHTML = `<i class="fa fa-user"></i> ${art.auteur}`;
-    // le bouton partage reste vide, le listener `.card-share-btn` s’en charge
-
-    frag.appendChild(clone);
-  });
-  container.appendChild(frag);
-}
-
-function prependArticle(art) {
-  cache.data.unshift(art);
-  loadArticles(true);
 }
