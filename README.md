@@ -65,7 +65,7 @@ Les tests tournent aussi automatiquement sur GitHub à chaque envoi (`.github/wo
 | Je veux… | Je modifie… |
 |---|---|
 | Changer un texte, un produit, la FAQ | `index.html` (si vous modifiez la FAQ, mettez aussi à jour le bloc JSON-LD `FAQPage` : un test le vérifie) |
-| Ajouter les **prix** | Remplacer « Prix et formats communiqués sur WhatsApp » dans `index.html` (lignes `class="price"`) |
+| Changer les **prix** | `index.html`, lignes `class="price"` |
 | Changer le numéro WhatsApp | Rechercher `243975412676` dans `index.html` (les tests vérifient tous les liens) |
 | Ajouter une photo | `python3 scripts/optimize-images.py photo.jpg images/nom.webp 800`, puis la référencer avec `width` et `height` |
 | Publier un article | Supabase > Table Editor > `articles` (voir [docs/SUPABASE.md](docs/SUPABASE.md)) |
@@ -73,8 +73,8 @@ Les tests tournent aussi automatiquement sur GitHub à chaque envoi (`.github/wo
 
 ## À compléter par vous (le site ne peut pas l'inventer)
 
-- [ ] **Prix** des jus et des yaourts (et formats : 33 cl, 1 L…)
-- [ ] **Zones de livraison** et frais, **moyens de paiement** (Mobile Money, espèces…) : à ajouter dans la section « Commander » et la FAQ
+- [ ] **Confirmer les prix** : « à partir de 2 $ » (jus, yaourts) est une **estimation**, à remplacer par vos vrais tarifs et formats (lignes `class="price"` de `index.html`). NutriSkin « à partir de 15 $ » vient de l'ancien site
+- [ ] **Frais de livraison**, délais et **moyens de paiement** (Mobile Money, espèces…) : à ajouter dans la section « Commander » et la FAQ
 - [ ] Composition / mode d'emploi de NutriSkin (renforce la confiance)
 - [ ] Un **nom de domaine** (`tata-leo.com` était cité dans l'ancien code) : puis mettre à jour les URL `https://dydy45.github.io/Tata-Leo/` dans `index.html`, `sitemap.xml`, `robots.txt`
 - [ ] Une fiche **Google Business Profile** (Google Maps) pour Kinshasa

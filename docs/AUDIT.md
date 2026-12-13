@@ -67,15 +67,17 @@ Audit réalisé sur le code de l'ancien site, puis refonte complète. Ce documen
 | Section « Commander, c'est simple » en 3 étapes | ✅ |
 | FAQ (+ données structurées) | ✅ |
 | NutriSkin : promesses « brûleur de graisses / perte de poids » remplacées par un discours prudent + mention complément alimentaire | ✅ À valider par Tata Léo (voir ci-dessous) |
-| **Prix** des jus et yaourts | ⏳ À fournir (aucun prix inventé) |
-| **Zones de livraison, délais, paiement** | ⏳ À fournir |
+| **Prix** des jus et yaourts | ⚠️ « À partir de 2 $ » = **estimation** demandée par Tata Léo, à confirmer |
+| **Zones de livraison** | ✅ Tout Kinshasa et Lubumbashi (visible, FAQ, données structurées) |
+| **Frais, délais, paiement** | ⏳ À fournir |
 | Fiche Google Business Profile, catalogue WhatsApp Business, domaine propre, analytics | ⏳ Actions hors code, voir [README](../README.md) |
 | Parrainage, packs/abonnements, offres entreprises & événements, Reels/TikTok | ⏳ Idées commerciales à décider |
 
 ### Points à valider par Tata Léo
 
 - **Textes NutriSkin** : les allégations santé ont été adoucies (« soutien de l'éclat de la peau », « silhouette », « prise de poids équilibrée »). Si NutriSkin a une composition ou une certification, l'afficher : c'est le meilleur levier de confiance.
-- **« Livraison à Kinshasa »** : le site dit « précisez votre commune sur WhatsApp » sans promettre de zone précise.
+- **Prix des jus et yaourts** : estimation à confirmer avant promotion.
+- **Livraison** : « tout Kinshasa et Lubumbashi » (indiqué par Tata Léo) ; frais et délais restent à préciser sur WhatsApp.
 - **Probiotiques** (yaourts) : affirmation conservée depuis l'ancien site.
 
 ## Non vérifié

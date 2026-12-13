@@ -30,6 +30,12 @@ test('un seul <h1>, pas de saut de niveau de titre', () => {
   levels.reduce((prev, cur) => { assert.ok(cur <= prev + 1, `saut h${prev} → h${cur}`); return cur; });
 });
 
+test('prix et livraison affichés (Kinshasa + Lubumbashi)', () => {
+  assert.equal((html.match(/class="price">À partir de <strong>\d+ \$<\/strong>/g) || []).length, 3, 'un prix par produit');
+  assert.match(html, /Livraison Kinshasa &amp; Lubumbashi/);
+  assert.match(html, /<summary>Où livrez-vous \?<\/summary>\s*<p>[^<]*Lubumbashi/);
+});
+
 test('chaque image a alt + width + height', () => {
   for (const tag of html.match(/<img\b[^>]*>/g)) {
     assert.match(tag, /\balt=/, tag);
@@ -99,6 +105,7 @@ test('JSON-LD valide et cohérent', () => {
   const biz = blocks.find((b) => b['@type'] === 'LocalBusiness');
   assert.equal(biz.address['@type'], 'PostalAddress');
   assert.equal(biz.telephone, '+243975412676');
+  assert.deepEqual(biz.areaServed.map((a) => a.name), ['Kinshasa', 'Lubumbashi']);
   assert.ok(biz.logo.startsWith('https://dydy45.github.io/Tata-Leo/'));
   const faq = blocks.find((b) => b['@type'] === 'FAQPage');
   for (const q of faq.mainEntity) assert.ok(html.includes(`<summary>${q.name}</summary>`), `FAQ non visible : ${q.name}`);
