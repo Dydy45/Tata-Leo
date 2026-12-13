@@ -1,1182 +1,407 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <!-- Balises essentielles -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tata Léo - Jus naturels, yaourts maison & bien-être</title>
-    <meta name="description" content="Découvrez Tata Léo : des jus naturels, yaourts maison et compléments alimentaires faits avec amour au cœur du Congo. Des produits authentiques, sains et locaux pour sublimer votre quotidien.">
-    
-    <!-- Contrôle de l'indexation -->
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    
-    <!-- SEO local & accessibilité -->
-    <meta name="author" content="Tata Léo">
-    <meta name="theme-color" content="#f4a261"> <!-- couleur de thème sur mobile -->
-    <meta name="language" content="fr">
-    <meta name="google" content="notranslate"> <!-- si tu veux éviter la traduction auto -->
-    
-    <!-- Favicon et manifest -->
-    <link rel="icon" type="image/png" sizes="96x96" href="https://dydy45.github.io/Tata-Leo/mon_favicon/favicon-96x96.png">
-    <link rel="icon" type="image/svg+xml" href="https://dydy45.github.io/Tata-Leo/mon_favicon/favicon.svg">
-    <link rel="shortcut icon" href="https://dydy45.github.io/Tata-Leo/mon_favicon/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://dydy45.github.io/Tata-Leo/mon_favicon/apple-touch-icon.png">
-    <meta name="apple-mobile-web-app-title" content="Tata Léo">
-    <link rel="manifest" href="https://dydy45.github.io/Tata-Leo/mon_favicon/site.webmanifest">
-    
-    <!-- 🔗 Prévisualisation enrichie (Open Graph) -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://dydy45.github.io/Tata-Leo/">
-    <meta property="og:title" content="Tata Léo – Jus naturels et bien-être made in Congo">
-    <meta property="og:description" content="Découvrez les jus naturels, yaourts maison et produits de bien-être faits avec amour par Tata Léo à Kinshasa.">
-    <meta property="og:image" content="https://dydy45.github.io/Tata-Leo/images/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    
-    <!-- 🐦 Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://dydy45.github.io/Tata-Leo/">
-    <meta name="twitter:title" content="Tata Léo – Produits naturels faits maison">
-    <meta name="twitter:description" content="Jus naturels, yaourts et compléments santé made in Congo. L’univers sain et local de Tata Léo.">
-    <meta name="twitter:image" content="https://dydy45.github.io/Tata-Leo/images/og-image.png">
-    
-    <!-- Fonts & styles -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tata Léo – Jus naturels, yaourts maison &amp; bien-être à Kinshasa</title>
+  <meta name="description" content="Tata Léo prépare à Kinshasa des jus 100 % naturels, des yaourts maison et NutriSkin, une gamme de compléments à base de plantes locales. Commandez facilement sur WhatsApp.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Tata Léo">
+  <meta name="theme-color" content="#f4a233">
+  <link rel="canonical" href="https://dydy45.github.io/Tata-Leo/">
 
-    <!-- Supabase JS -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    
-    <!-- Données structurées JSON-LD -->
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            "name": "Tata Léo",
-            "image": "https://dydy45.github.io/Tata-Leo/images/og-image.png",
-            "url": "https://dydy45.github.io/Tata-Leo/",
-            "logo": "https://tata-leo.com/images/logo.png",
-            "description": "Tata Léo propose des jus naturels, des yaourts maison et des compléments alimentaires fabriqués au Congo avec des ingrédients locaux et sains.",
-            "address": {
-                "@type": "1017070",
-                "addressLocality": "Kinshasa",
-                "addressCountry": "CD"
-            },
-            "telephone": "+243975412676",
-            "sameAs": [
-                "https://www.instagram.com/tata_leo17?igsh=aHZ3dG9uZmFjdWE1",
-                "https://wa.me/+243975412676"
-            ]
-        }
-    </script>
+  <!-- Sécurité : aucune ressource externe hors Supabase (voir docs/SECURITY.md) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://pbyghuwvqagkirkwcpda.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Icônes & manifest -->
+  <link rel="icon" href="mon_favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" href="mon_favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="mon_favicon/apple-touch-icon.png">
+  <link rel="manifest" href="mon_favicon/site.webmanifest">
+
+  <!-- Partage (Open Graph / Twitter) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Tata Léo">
+  <meta property="og:url" content="https://dydy45.github.io/Tata-Leo/">
+  <meta property="og:title" content="Tata Léo – Jus naturels, yaourts maison & bien-être">
+  <meta property="og:description" content="Jus 100 % naturels, yaourts maison et compléments à base de plantes locales, faits avec amour à Kinshasa.">
+  <meta property="og:image" content="https://dydy45.github.io/Tata-Leo/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tata Léo – jus naturels, yaourts maison et bien-être made in Congo">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/boot.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://dydy45.github.io/Tata-Leo/#business",
+    "name": "Tata Léo",
+    "url": "https://dydy45.github.io/Tata-Leo/",
+    "image": "https://dydy45.github.io/Tata-Leo/images/og-image.jpg",
+    "logo": "https://dydy45.github.io/Tata-Leo/images/logo.webp",
+    "description": "Jus 100 % naturels, yaourts maison et compléments alimentaires à base de plantes locales, préparés à Kinshasa.",
+    "telephone": "+243975412676",
+    "address": { "@type": "PostalAddress", "addressLocality": "Kinshasa", "addressCountry": "CD" },
+    "areaServed": { "@type": "City", "name": "Kinshasa" },
+    "sameAs": ["https://www.instagram.com/tata_leo17", "https://wa.me/243975412676"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Produits Tata Léo",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Jus naturels" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Yaourts maison" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "NutriSkin" } }
+      ]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Comment commander ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Cliquez sur « Commander sur WhatsApp », indiquez vos produits et votre commune : Tata Léo confirme la disponibilité, le prix et la livraison avec vous." } },
+      { "@type": "Question", "name": "Où livrez-vous ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Tata Léo est basée à Kinshasa. Précisez votre commune sur WhatsApp pour confirmer la livraison ou le retrait." } },
+      { "@type": "Question", "name": "Les jus sont-ils vraiment naturels ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Oui : ananas, mangue, gingembre, bissap et autres fruits locaux, préparés de façon artisanale." } },
+      { "@type": "Question", "name": "NutriSkin remplace-t-il un traitement médical ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Non. NutriSkin est un complément alimentaire : il ne remplace ni une alimentation variée ni un avis médical. En cas de grossesse, de traitement ou de maladie, demandez conseil à un professionnel de santé." } }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <div id="panel-backdrop" class="panel-backdrop"></div>
+  <!-- Icônes SVG (aucune police d'icônes externe) -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+  </svg>
 
-  <!-- 🌟 HEADER -->
-  <header class="header">
-    <div class="container">
-      <h1 class="logo">Tata Léo</h1>
-      <nav class="nav">
-        <div class="nav-links" id="navLinks">
-          <a href="#hero" onclick="toggleMenu()">🏠 Accueil</a>
-          <a href="#a-propos" onclick="toggleMenu()">👩‍🍳 À propos</a>
-          <a href="#produits" onclick="toggleMenu()">🧃 Produits</a>
-          <a href="#temoignages" onclick="toggleMenu()">💬 Témoignages</a>
-          <a href="#galerie" onclick="toggleMenu()">📸 Galerie</a>
-          <a href="#blog" onclick="toggleMenu()">🗣️ Blog</a>
-        </div>
-        <div class="burger" id="burger" onclick="toggleMenu()">
-          <div class="line"></div>
-          <div class="line"></div>
-          <div class="line"></div>
-        </div>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil" aria-label="Tata Léo – accueil">
+        <img src="images/logo.webp" alt="" width="44" height="44">
+        <span>Tata Léo</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        <span class="sr-only">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <a href="#produits">Produits</a>
+        <a href="#commander">Commander</a>
+        <a href="#a-propos">À propos</a>
+        <a href="#temoignages">Avis</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#blog">Blog</a>
+        <a class="btn btn-small btn-whatsapp" href="https://wa.me/243975412676?text=Bonjour%20Tata%20L%C3%A9o%2C%20j%E2%80%99aimerais%20passer%20une%20commande%20%F0%9F%99%82" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Commander
+        </a>
       </nav>
     </div>
   </header>
 
-  <!-- 🎯 HERO SECTION -->
-  <section id="hero" class="hero">
-    <div class="hero-content">
-      <h2 class="hero-title">Valoriser nos richesses <br>nourrir avec sens.</h2>
-      <p class="hero-subtitle">Jus de fruits frais, yaourts crémeux et compléments naturels au service de votre bien-être.</p>
-      <div class="hero-buttons">
-        <a href="https://wa.me/243975412676?text=Bonjour Tata Léo, j'aimerais passer une commande🙂" class="btn btn-whatsapp" target="_blank">Commander sur WhatsApp</a>
-        <a href="https://www.instagram.com/tata_leo17?igsh=aHZ3dG9uZmFjdWE1" class="btn btn-insta" target="_blank">Voir Instagram</a>
-      </div>
-    </div>
-    <div class="hero-img">
-      <img src="assets/jus-naturel.jpeg" alt="Jus naturel" />
-    </div>
-  </section>
-  
-  <section id="a-propos" class="about">
-    <div class="about-container">
-      <div class="about-image">
-        <img src="assets/leo.jpeg" alt="Tata Léo préparant ses produits">
-      </div>
-      <div class="about-text">
-        <h2>À propos de Tata Léo</h2>
-        <p><strong>Chez Tata Léo, la richesse de notre terre congolaise est notre plus grande force.</strong></p>
-        <p>
-          Nous sublimons les trésors que la nature nous offre — fruits, plantes et bien plus encore — pour créer des produits authentiques, sains et inspirés.
-        </p>
-        <p>
-          Chaque recette est un pont entre <strong>nos traditions locales</strong> et <strong>l’innovation artisanale</strong>, pensée pour le bien-être de toutes les générations.
-        </p>
-        <p>
-          <strong>Tata Léo</strong>, c’est bien plus qu’un nom :<br>
-          c’est une vision, un engagement, et une invitation à savourer le meilleur de chez nous.
-        </p>
-      </div>
-    </div>
-  </section>
-  
-  <section id="produits" class="products">
-    <div class="section-title">
-      <h2>Nos Produits</h2>
-      <p>Naturellement bons, faits avec amour pour votre bien être.</p>
-    </div>
-    
-    <!-- CARD 1 -->
-    <div class="product-wrapper">
-      <div class="product-img">
-        <img src="assets/jus.jpeg" alt="Jus naturel">
-      </div>
-      <div class="product-info">
-        <div class="product-text">
-          <h1>Jus naturels</h1>
-          <h2>100% pur fruit</h2>
-          <p>Ananas, mangue, gingembre, bissap... Des jus exquis, 100% naturels, faits avec amour à partir de fruits locaux.
-Du goût, de l’énergie, de la pureté.</p>
-        </div>
-        <div class="product-price-btn">
-          <p><span>Disponible</span></p>
-          <a href="https://wa.me/243975412676?text=Bonjour Tata Léo, j'aimerais passer une commande de Jus Naturel🙂" target="_blank">
-            <button type="button">Commander</button>
-          </a>
-        </div>
-      </div>
-    </div>
-    
-    <!-- CARD 2 -->
-    <div class="product-wrapper reverse">
-      <div class="product-img">
-        <img src="assets/yaourt.jpeg" alt="Yaourt maison">
-      </div>
-      <div class="product-info">
-        <div class="product-text">
-          <h1>Yaourts maison</h1>
-          <h2>Nature & fruits</h2>
-          <p>Préparés artisanalement, nos yaourts sont crémeux, savoureux, et riches en probiotiques naturels.</p>
-        </div>
-        <div class="product-price-btn">
-          <p><span>Disponible</span></p>
-          <a href="https://wa.me/243975412676?text=Bonjour Tata Léo, j'aimerais passer une commande de Yaourt Nature🙂" target="_blank">
-            <button type="button">Commander</button>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-  
-  <section id="nutriskin" class="highlight-product">
-    <div class="highlight-container">
-      <div class="highlight-image">
-        <img src="assets/complement.jpeg" alt="NutriSkin Complément Alimentaire">
-      </div>
-      <div class="highlight-content">
-        <h2 class="highlight-title">🌿 Complément Alimentaire</h2>
-        <h1 class="highlight-name">NutriSkin – Beauté & Bien-être</h1>
-        <p class="highlight-desc">
-          NutriSkin est une gamme naturelle de compléments alimentaires pensée pour révéler votre beauté intérieure et extérieure.
-          <br><br>
-          💧 <strong>Peau éclatante</strong> et sans imperfections<br>
-          🔥 <strong>Brûleur de graisses</strong> pour ventre plat & perte de poids<br>
-          🍽️ <strong>Prise de poids</strong> saine et équilibrée
-          <br><br>
-          Formulée à base de plantes locales, de super-aliments et d’actifs soigneusement sélectionnés, NutriSkin purifie, régule et nourrit votre corps en douceur.
-          <br><br>
-          Prenez soin de vous, selon vos besoins, et à votre rythme.
-        </p>
-        <p class="highlight-price">À partir de <strong>15$</strong></p>
-        <a href="https://wa.me/243975412676?text=Bonjour Tata Léo, j'aimerais passer une commande de NutriSkin🙂" class="highlight-btn" target="_blank">Commander sur WhatsApp</a>
-      </div>
-    </div>
-  </section>
-  
-  <section id="temoignages" class="testimonials">
-    <div class="section-title">
-      <h2>Ce que nos clients disent</h2>
-      <p>Ils ont goûté, ils ont adoré !</p>
-    </div>
-    
-    <!-- Section Admin -->
-    <div class="admin-section">
-      <button class="testimonial-admin-toggle" onclick="toggleTestimonialAdmin()">
-            <i class="fas fa-plus"></i> Ajouter un témoignage
-        </button>
-      
-      <form class="admin-form" id="temoignage-form">
-        <div class="form-group">
-          <label for="client-nom">Nom du client</label>
-          <input type="text" id="client-nom" placeholder="Ex : Dylan" required>
-          <div class="form-error"></div>
-        </div>
-        
-        <div class="form-group">
-          <label for="client-avis">Votre témoignage</label>
-          <textarea id="client-avis" placeholder="Partagez votre expérience avec nous..." required></textarea>
-          <div class="form-error"></div>
-        </div>
-        
-        <div class="form-group">
-          <label for="client-note">Note (1 à 5 étoiles)</label>
-          <select id="client-note" required>
-            <option value="">Sélectionnez une note</option>
-            <option value="5">★★★★★ - Excellent</option>
-            <option value="4">★★★★☆ - Très bien</option>
-            <option value="3">★★★☆☆ - Bien</option>
-            <option value="2">★★☆☆☆ - Moyen</option>
-            <option value="1">★☆☆☆☆ - Décevant</option>
-          </select>
-          <div class="form-error"></div>
-        </div>
-        
-        <button type="submit" class="submit-btn">
-          <i class="fas fa-paper-plane"></i> Envoyer le témoignage
-        </button>
-      </form>
-    </div>
-    
-    <!-- Zone de chargement -->
-    <div id="temoignages-loading" class="loading" style="display: none;">
-      <i class="fas fa-spinner fa-spin"></i> Chargement des témoignages...
-    </div>
-    
-    <!-- Zone d'erreur -->
-    <div id="temoignages-error" class="error" style="display: none;">
-      <i class="fas fa-exclamation-triangle"></i> <span id="temoignages-error-message"></span>
-    </div>
-    
-    <!-- Conteneur des témoignages -->
-    <div id="temoignages-list" class="testimonial-container">
-      <!-- Les témoignages seront injectés ici -->
-      <template id="testimonial-template">
-    <div class="testimonial-card">
-        <div class="testimonial-header">
-            <div class="client-info">
-                <h4></h4>
-                <div class="client-rating"></div>
-            </div>
-        </div>
-        <div class="testimonial-content"></div>
-        <div class="testimonial-date"></div>
-    </div>
-</template>
-    </div>
-  </section>
-  
-  <section id="galerie" class="instagram-gallery">
-    <div class="gallery-header">
-      <h2>✨ Suivez Tata Léo sur Instagram</h2>
-      <p>@tata_leo17</p>
-      <a href="https://www.instagram.com/tata_leo17?igsh=aHZ3dG9uZmFjdWE1" target="_blank" class="btn-follow">
-        Voir plus sur Instagram
-      </a>
-    </div>
-    
-    <div class="gallery-grid">
-      <img src="assets/galerie-1.jpeg" alt="Jus naturel">
-      <img src="assets/galerie-preparation.jpeg" alt="Présentation maison des Yaourts">
-      <img src="assets/galerie-yaourt.jpeg" alt="Tata Léo Yaourt">
-      <img src="assets/galerie-prearation-jus.jpeg" alt="Présentation maison des Jus naturels">
-      <img src="assets/galerie-bissap.jpeg" alt="Jus de bissap">
-      <img src="assets/complement.jpeg" alt="Compléments NutriSkin">
-    </div>
-  </section>
-  
-  <div id="blog" class="site__wrapper">
-    <div class="blog-header">
-      <h2>Blog Culinaire</h2>
-      <p>Découvrez nos recettes et conseils alimentaires</p>
-    </div>
-    
-    <!-- Zone de chargement -->
-    <div id="loading" class="loading" style="display: none;">
-      <i class="fas fa-spinner fa-spin"></i> Chargement des articles...
-    </div>
-    
-    <!-- Zone d'erreur -->
-    <div id="error" class="error" style="display: none;">
-      <i class="fas fa-exclamation-triangle"></i> <span id="error-message"></span>
-    </div>
-    
-    <!-- Grille des articles -->
-    <div class="grid-container" id="blog-container">
-      <!-- Les articles seront ajoutés ici dynamiquement -->
-      <template id="article-template">
-          <div class="card">
-            <div class="card__image">
-              <img loading="lazy"
-                   onerror="this.src='https://via.placeholder.com/400x300?text=Image+indisponible'">
-              <div class="card__overlay card__overlay--INDICATOR">
-                <div class="card__overlay-content">
-                  <!-- Catégorie et date -->
-                  <ul class="card__meta">
-                    <li><a href="#0"><i class="fa fa-tag"></i> </a></li>
-                    <li><a href="#0"><i class="fa fa-clock-o"></i> </a></li>
-                  </ul>
-                  <!-- Titre -->
-                  <a href="#0" class="card__title"></a>
-                  <!-- Auteur + Partage -->
-                  <ul class="card__meta card__meta--last">
-                    <li><a href="#0"><i class="fa fa-user"></i> </a></li>
-                    <li><a href="#0" class="card-share-btn"><i class="fa fa-share-alt"></i></a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-            <div class="card__content">
-              <p class="card__excerpt"></p>
-              <a href="#0" class="card__read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
-            </div>
+  <main id="contenu">
+    <!-- ACCUEIL -->
+    <section id="accueil" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Fait main à Kinshasa</p>
+          <h1>Valoriser nos richesses, nourrir avec sens.</h1>
+          <p class="lead">Jus de fruits frais, yaourts crémeux et compléments à base de plantes locales, préparés avec soin pour votre bien-être.</p>
+          <div class="hero-actions">
+            <a class="btn btn-whatsapp" href="https://wa.me/243975412676?text=Bonjour%20Tata%20L%C3%A9o%2C%20j%E2%80%99aimerais%20passer%20une%20commande%20%F0%9F%99%82" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Commander sur WhatsApp
+            </a>
+            <a class="btn btn-outline" href="#produits">Voir les produits</a>
           </div>
-        </template>
-    </div>
-    
-    <!-- Panneau latéral caché par défaut -->
-    <div id="article-panel" class="article-panel">
-        <button id="panel-close" class="article-panel-close">&times;</button>
-        <div class="article-panel-content">
-            <img id="panel-image" src="" alt="" loading="lazy">
-            
-            <!-- Métadonnées en haut : catégorie et date -->
-            <p class="article-meta-top">
-                <span id="panel-category" class="article-category"></span>
-                <span id="panel-date" class="article-date"></span>
-            </p>
-            
-            <h2 id="panel-title"></h2>
-            
-            <!-- Auteur + partager -->
-            <div class="article-meta-bottom">
-                <span id="panel-author" class="article-author"></span>
-                <button id="panel-share" class="article-share">
-                    <i class="fa fa-share-alt"></i> Partager
-                </button>
-            </div>
-            
-            <div id="panel-body"></div>
+          <ul class="chips">
+            <li>100 % naturel</li>
+            <li>Artisanal</li>
+            <li>Fruits &amp; plantes locaux</li>
+          </ul>
         </div>
-    </div>
-  </div>
-  
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-brand">
-        <h3>Tata Léo</h3>
-        <p>Le goût naturel, la tradition à cœur. 🌱</p>
+        <div class="hero-media">
+          <img src="images/hero-1400.webp"
+               srcset="images/hero-700.webp 700w, images/hero-1400.webp 1400w"
+               sizes="(min-width: 900px) 560px, 92vw"
+               width="1400" height="933" fetchpriority="high"
+               alt="Verre de jus naturel posé à côté de gingembre frais et d'une bouteille de jus">
+        </div>
       </div>
-      
-      <div class="footer-links">
-        <h4>Navigation</h4>
+    </section>
+
+    <!-- PRODUITS -->
+    <section id="produits" class="section">
+      <div class="container">
+        <header class="section-head">
+          <h2>Nos produits</h2>
+          <p>Naturellement bons, préparés avec amour pour votre bien-être.</p>
+        </header>
+        <div class="cards">
+          <article class="product">
+            <img src="images/produit-jus.webp" width="1000" height="666" loading="lazy" decoding="async"
+                 alt="Trois bouteilles de jus naturels Tata Léo">
+            <div class="product-body">
+              <h3>Jus naturels</h3>
+              <p class="product-tag">100 % fruits locaux</p>
+              <p>Ananas, mangue, gingembre, bissap… Des jus exquis préparés à partir de fruits locaux. Du goût, de l’énergie, de la pureté.</p>
+              <p class="price">Prix et formats communiqués sur WhatsApp</p>
+              <a class="btn btn-whatsapp" href="https://wa.me/243975412676?text=Bonjour%20Tata%20L%C3%A9o%2C%20j%E2%80%99aimerais%20commander%20des%20jus%20naturels%20%F0%9F%99%82" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Commander des jus
+              </a>
+            </div>
+          </article>
+
+          <article class="product">
+            <img src="images/produit-yaourt.webp" width="1000" height="666" loading="lazy" decoding="async"
+                 alt="Trois bouteilles de yaourt maison Tata Léo">
+            <div class="product-body">
+              <h3>Yaourts maison</h3>
+              <p class="product-tag">Nature &amp; fruits</p>
+              <p>Préparés artisanalement, nos yaourts sont crémeux, savoureux et naturellement riches en probiotiques.</p>
+              <p class="price">Prix et formats communiqués sur WhatsApp</p>
+              <a class="btn btn-whatsapp" href="https://wa.me/243975412676?text=Bonjour%20Tata%20L%C3%A9o%2C%20j%E2%80%99aimerais%20commander%20des%20yaourts%20maison%20%F0%9F%99%82" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Commander des yaourts
+              </a>
+            </div>
+          </article>
+
+          <article class="product product-featured" id="nutriskin">
+            <img src="images/nutriskin.webp" width="900" height="1200" loading="lazy" decoding="async"
+                 alt="Sachets du complément alimentaire NutriSkin">
+            <div class="product-body">
+              <h3>NutriSkin</h3>
+              <p class="product-tag">Complément alimentaire – beauté &amp; bien-être</p>
+              <p>Une gamme à base de plantes locales et de super-aliments, pensée pour prendre soin de votre peau et accompagner votre équilibre au quotidien, selon vos besoins et à votre rythme.</p>
+              <ul class="ticks">
+                <li>Soutien de l’éclat de la peau</li>
+                <li>Formules selon votre objectif : forme, silhouette, prise de poids équilibrée</li>
+                <li>Plantes locales soigneusement sélectionnées</li>
+              </ul>
+              <p class="price">À partir de <strong>15 $</strong></p>
+              <a class="btn btn-whatsapp" href="https://wa.me/243975412676?text=Bonjour%20Tata%20L%C3%A9o%2C%20j%E2%80%99aimerais%20des%20informations%20sur%20NutriSkin%20%F0%9F%99%82" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Demander conseil
+              </a>
+              <p class="note">Complément alimentaire : ne remplace pas une alimentation variée ni un avis médical. Demandez conseil à un professionnel de santé en cas de grossesse, de traitement ou de maladie.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMENT COMMANDER -->
+    <section id="commander" class="section section-alt">
+      <div class="container">
+        <header class="section-head">
+          <h2>Commander, c’est simple</h2>
+          <p>Pas de compte, pas de panier : tout se passe sur WhatsApp.</p>
+        </header>
+        <ol class="steps">
+          <li><span class="step-n" aria-hidden="true">1</span><h3>Choisissez</h3><p>Jus, yaourts ou NutriSkin : dites-nous ce qui vous fait envie.</p></li>
+          <li><span class="step-n" aria-hidden="true">2</span><h3>Confirmez</h3><p>Indiquez votre commune : nous confirmons disponibilité, prix et livraison.</p></li>
+          <li><span class="step-n" aria-hidden="true">3</span><h3>Savourez</h3><p>Recevez vos produits frais, préparés avec soin à Kinshasa.</p></li>
+        </ol>
+        <p class="center">
+          <a class="btn btn-whatsapp" href="https://wa.me/243975412676?text=Bonjour%20Tata%20L%C3%A9o%2C%20j%E2%80%99aimerais%20passer%20une%20commande%20%F0%9F%99%82" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Commencer ma commande
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section id="a-propos" class="section">
+      <div class="container about">
+        <img src="images/leo.webp" width="800" height="1000" loading="lazy" decoding="async"
+             alt="Portrait de Tata Léo">
+        <div>
+          <h2>À propos de Tata Léo</h2>
+          <p class="lead"><strong>Chez Tata Léo, la richesse de notre terre congolaise est notre plus grande force.</strong></p>
+          <p>Nous sublimons les trésors que la nature nous offre — fruits, plantes et bien plus encore — pour créer des produits authentiques, sains et inspirés.</p>
+          <p>Chaque recette est un pont entre <strong>nos traditions locales</strong> et <strong>l’innovation artisanale</strong>, pensée pour le bien-être de toutes les générations.</p>
+          <p>Tata Léo, c’est bien plus qu’un nom : c’est une vision, un engagement et une invitation à savourer le meilleur de chez nous.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVIS -->
+    <section id="temoignages" class="section section-alt">
+      <div class="container">
+        <header class="section-head">
+          <h2>Ce que disent nos clients</h2>
+          <p>Ils ont goûté, ils ont aimé.</p>
+        </header>
+
+        <div id="testimonials-status" class="status" role="status" aria-live="polite" hidden></div>
+        <div id="testimonials-list" class="testimonials" aria-live="polite"></div>
+
+        <div class="review-box">
+          <button id="review-toggle" class="btn btn-outline" type="button" aria-expanded="false" aria-controls="review-form">
+            Laisser un avis
+          </button>
+          <form id="review-form" class="form" hidden novalidate>
+            <p class="form-hint">Votre avis sera publié après validation par Tata Léo.</p>
+            <div class="field">
+              <label for="review-name">Votre prénom</label>
+              <input id="review-name" name="nom" type="text" maxlength="60" autocomplete="given-name" required>
+              <p class="field-error" id="review-name-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="review-rating">Votre note</label>
+              <select id="review-rating" name="note" required>
+                <option value="">Choisir une note</option>
+                <option value="5">5 – Excellent</option>
+                <option value="4">4 – Très bien</option>
+                <option value="3">3 – Bien</option>
+                <option value="2">2 – Moyen</option>
+                <option value="1">1 – Décevant</option>
+              </select>
+              <p class="field-error" id="review-rating-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="review-text">Votre avis</label>
+              <textarea id="review-text" name="avis" rows="4" maxlength="500" required></textarea>
+              <p class="field-error" id="review-text-error" role="alert"></p>
+            </div>
+            <!-- Piège à robots : doit rester vide -->
+            <div class="hp" aria-hidden="true">
+              <label for="review-website">Ne pas remplir</label>
+              <input id="review-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <button class="btn btn-primary" type="submit">Envoyer mon avis</button>
+            <p id="review-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIE -->
+    <section id="galerie" class="section">
+      <div class="container">
+        <header class="section-head">
+          <h2>Dans les coulisses</h2>
+          <p>Suivez Tata Léo sur Instagram : <a href="https://www.instagram.com/tata_leo17" target="_blank" rel="noopener noreferrer">@tata_leo17</a></p>
+        </header>
+        <div class="gallery">
+          <img src="images/galerie-1.webp" width="640" height="960" loading="lazy" decoding="async" alt="Versement d'un jus d'ananas dans un gobelet">
+          <img src="images/galerie-2.webp" width="640" height="960" loading="lazy" decoding="async" alt="Bouteille de jus de bissap">
+          <img src="images/galerie-3.webp" width="640" height="960" loading="lazy" decoding="async" alt="Bouteille de yaourt maison tenue en main">
+          <img src="images/galerie-4.webp" width="640" height="960" loading="lazy" decoding="async" alt="Tata Léo tenant un jus frais">
+          <img src="images/galerie-5.webp" width="800" height="534" loading="lazy" decoding="async" alt="Tata Léo présentant ses bouteilles">
+          <img src="images/galerie-6.webp" width="640" height="853" loading="lazy" decoding="async" alt="Tata Léo avec une bouteille de jus">
+        </div>
+        <p class="center">
+          <a class="btn btn-outline" href="https://www.instagram.com/tata_leo17" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg> Voir plus sur Instagram
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog" class="section section-alt">
+      <div class="container">
+        <header class="section-head">
+          <h2>Blog culinaire</h2>
+          <p>Recettes et conseils autour des produits locaux.</p>
+        </header>
+        <div id="blog-status" class="status" role="status" aria-live="polite" hidden></div>
+        <div id="blog-list" class="articles"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container narrow">
+        <header class="section-head"><h2>Questions fréquentes</h2></header>
+        <details>
+          <summary>Comment commander ?</summary>
+          <p>Cliquez sur « Commander sur WhatsApp », indiquez vos produits et votre commune : Tata Léo confirme la disponibilité, le prix et la livraison avec vous.</p>
+        </details>
+        <details>
+          <summary>Où livrez-vous ?</summary>
+          <p>Tata Léo est basée à Kinshasa. Précisez votre commune sur WhatsApp pour confirmer la livraison ou le retrait.</p>
+        </details>
+        <details>
+          <summary>Les jus sont-ils vraiment naturels ?</summary>
+          <p>Oui : ananas, mangue, gingembre, bissap et autres fruits locaux, préparés de façon artisanale.</p>
+        </details>
+        <details>
+          <summary>NutriSkin remplace-t-il un traitement médical ?</summary>
+          <p>Non. NutriSkin est un complément alimentaire : il ne remplace ni une alimentation variée ni un avis médical. En cas de grossesse, de traitement ou de maladie, demandez conseil à un professionnel de santé.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">Tata Léo</p>
+        <p>Le goût naturel, la tradition à cœur.</p>
+      </div>
+      <nav aria-label="Pied de page">
+        <p class="footer-title">Navigation</p>
         <ul>
-          <li><a href="#hero"><i class="fas fa-home"></i> Accueil</a></li>
-          <li><a href="#produits"><i class="fas fa-lemon"></i> Produits</a></li>
-          <li><a href="#temoignages"><i class="fas fa-comment-dots"></i> Témoignages</a></li>
-          <li><a href="#galerie"><i class="fas fa-camera"></i> Galerie</a></li>
+          <li><a href="#produits">Produits</a></li>
+          <li><a href="#commander">Commander</a></li>
+          <li><a href="#temoignages">Avis</a></li>
+          <li><a href="#galerie">Galerie</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="footer-title">Contact</p>
+        <ul>
+          <li><a href="https://wa.me/243975412676?text=Bonjour%20Tata%20L%C3%A9o%2C%20j%E2%80%99ai%20une%20question%20%F0%9F%99%82" target="_blank" rel="noopener noreferrer">WhatsApp : +243 975 412 676</a></li>
+          <li><a href="https://www.instagram.com/tata_leo17" target="_blank" rel="noopener noreferrer">Instagram : @tata_leo17</a></li>
+          <li>Kinshasa, RD Congo</li>
         </ul>
       </div>
-      
-      <div class="footer-contact">
-        <h4>Contact</h4>
-        <p><i class="fab fa-whatsapp"></i> WhatsApp : <a href="https://wa.me/243975412676">+243 975 412 676</a></p>
-        <p><i class="fab fa-instagram"></i> Instagram : <a href="https://www.instagram.com/tata_leo17?igsh=aHZ3dG9uZmFjdWE1" target="_blank">@tata_leo17</a></p>
-      </div>
     </div>
-    
-    <div class="footer-bottom">
-      <p>© 2025 Tata Léo. Tous droits réservés.</p>
-    </div>
+    <p class="footer-bottom">© <span id="year">2026</span> Tata Léo. Tous droits réservés.</p>
   </footer>
-  
-  <button id="scrollToTopBtn" title="Retour en haut">↑</button>
-  
-    <!-- Tous les Scripts -->
-    
-    <!-- Menu toogle -->
-    <script>
-        function toggleMenu() {
-          const nav = document.getElementById('navLinks');
-          nav.classList.toggle('active');
-        }
-    </script>
-    
-    <!-- Bouton ScrolltoTop -->
-    <script>
-        const scrollToTopBtn = document.getElementById("scrollToTopBtn");
-        
-        // Afficher le bouton après avoir scrollé vers le bas
-        window.addEventListener("scroll", () => {
-          if (window.scrollY > 300) {
-            scrollToTopBtn.style.display = "block";
-          } else {
-            scrollToTopBtn.style.display = "none";
-          }
-        });
-        
-        // Remonter doucement en haut de la page
-        scrollToTopBtn.addEventListener("click", () => {
-          window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-          });
-        });
-    </script>
 
-    <!-- Script unifié Blog + Témoignages CORRIGÉ -->
-    <script>
-    // Configuration Supabase partagée
-    const SUPABASE_URL = 'https://pbyghuwvqagkirkwcpda.supabase.co'
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBieWdodXd2cWFna2lya3djcGRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDk0NzYxNDQsImV4cCI6MjA2NTA1MjE0NH0.hfwb9xzsh4m3I1Qkf_SGY8VeTNEZDWliIzl4w8Frmfg'
-    
-    // Initialisation Supabase partagée
-    const { createClient } = supabase
-    const supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-    
-    // Cache partagé
-    const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
-    
-    // Cache pour les articles
-    let articlesCache = null;
-    let lastArticlesCacheTime = null;
-    
-    // Cache pour les témoignages
-    let temoignagesCache = null;
-    let lastTemoignagesCacheTime = null;
-    
-    // Couleurs d'overlay pour les articles
-    const overlayColors = ['indigo', 'blue', 'green', 'purple'];
-    
-    // Évitez les conflits globaux
-    (() => {
-      // --- Sélecteurs du DOM ---
-      const container   = document.getElementById('blog-container');
-      const panel       = document.getElementById('article-panel');
-      const backdrop    = document.getElementById('panel-backdrop');
-      const btnClose    = document.getElementById('panel-close');
-      const imgEl       = document.getElementById('panel-image');
-      const titleEl     = document.getElementById('panel-title');
-      const categoryEl  = document.getElementById('panel-category');
-      const dateElTop   = document.getElementById('panel-date');
-      const authorEl    = document.getElementById('panel-author');
-      const shareBtn    = document.getElementById('panel-share');
-      const bodyEl      = document.getElementById('panel-body');
-    
-      // --- Fonctions d’ouverture/fermeture ---
-      function openPanel() {
-        panel.classList.add('open');
-        backdrop.classList.add('visible');
-      }
-      function closePanel() {
-        panel.classList.remove('open');
-        backdrop.classList.remove('visible');
-      }
-      btnClose.addEventListener('click', closePanel);
-      backdrop.addEventListener('click', closePanel);
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && panel.classList.contains('open')) {
-          closePanel();
-        }
-      });
-    
-      // --- Utilitaire de formatage de date ---
-      function formatDateISO(dateStr) {
-        const d = new Date(dateStr);
-        return d.toLocaleDateString('fr-FR', {
-          year:  'numeric',
-          month: 'long',
-          day:   'numeric'
-        });
-      }
-    
-      // --- Fonction principale : affiche l’article dans le panneau ---
-      async function showArticle(id) {
-        // Essayer depuis le cache
-        let article = Array.isArray(window.articlesCache)
-          ? window.articlesCache.find(a => a.id === id)
-          : null;
-    
-        // Si pas trouvé, fetch Supabase
-        if (!article) {
-          const { data, error } = await supabaseClient
-            .from('articles')
-            .select('*')
-            .eq('id', id)
-            .single();
-          if (error) {
-            console.error('Erreur fetch article :', error);
-            return;
-          }
-          article = data;
-        }
-    
-        // Remplir le panneau
-        imgEl.src             = article.image_url;
-        imgEl.alt             = article.titre;
-        categoryEl.textContent = article.categories;
-        dateElTop.textContent  = formatDateISO(article.date_publication);
-        titleEl.textContent    = article.titre;
-        authorEl.textContent   = article.auteur;
-        bodyEl.innerHTML       = article.contenu;
-    
-        // Préparer le bouton partager
-        shareBtn.onclick = () => {
-          const shareData = {
-            title: article.titre,
-            text: article.excerpt || '',
-            url:   `${window.location.origin}${window.location.pathname}?article=${id}`
-          };
-          if (navigator.share) {
-            navigator.share(shareData).catch(console.error);
-          } else {
-            // fallback : copie dans le presse-papier
-            navigator.clipboard.writeText(shareData.url)
-              .then(() => alert('Lien copié dans le presse-papier'))
-              .catch(console.error);
-          }
-        };
-    
-        // Ouvrir et reset scroll
-        openPanel();
-        panel.scrollTop = 0;
-      }
-    
-      // --- Délégation du clic sur « Lire la suite » ---
-      container.addEventListener('click', e => {
-        const btn = e.target.closest('.card__read-more');
-        if (!btn) return;
-    
-        const card = btn.closest('.card');
-        const id   = card && card.dataset.articleId;
-        if (!id) return console.warn("Pas d'ID Article sur la carte.");
-    
-        showArticle(id);
-      });
-    })();
-    
-    // Sélection du backdrop
-    const backdrop = document.getElementById('panel-backdrop');
-    
-    // Modifie openPanel / closePanel pour gérer aussi le backdrop
-    function openPanel() {
-      panel.classList.add('open');
-      backdrop.classList.add('visible');
-    }
-    function closePanel() {
-      panel.classList.remove('open');
-      backdrop.classList.remove('visible');
-    }
-    
-    // Fermer au clic sur le backdrop
-    backdrop.addEventListener('click', closePanel);
-    
-    // Fermer à la touche Échap
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && panel.classList.contains('open')) {
-        closePanel();
-      }
-    });
-    
-    // Quand on ouvre un article, on scroll en haut du panneau
-    async function showArticle(id) {
-      // ... votre code de fetch ...
-      openPanel();
-      panel.scrollTop = 0;
-    }
-        
-    // ========== FONCTIONS PARTAGÉES ==========
-        
-    // Système de notifications unifié
-    function showNotification(message, type = 'success') {
-        // Supprimer les notifications existantes
-        const existingNotifications = document.querySelectorAll('.notification');
-        existingNotifications.forEach(notif => notif.remove());
-            
-        const notification = document.createElement('div');
-        notification.className = `notification ${type}`;
-        notification.innerHTML = `<i class="fas fa-${type === 'success' ? 'check' : 'exclamation-triangle'}"></i> ${message}`;
-            
-        document.body.appendChild(notification);
-            
-        // Afficher avec animation
-        setTimeout(() => notification.classList.add('show'), 100);
-            
-        // Masquer après 4 secondes
-        setTimeout(() => {
-            notification.classList.remove('show');
-            setTimeout(() => notification.remove(), 300);
-        }, 4000);
-    }
-        
-    // Validation d'URL partagée
-    function isValidUrl(string) {
-        try {
-            new URL(string);
-            return true;
-        } catch (_) {
-            return false;
-        }
-    }
-        
-    // Fonction de formatage de date partagée
-    function formatDate(dateString) {
-        const date = new Date(dateString);
-        const now = new Date();
-        const diffTime = Math.abs(now - date);
-        const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-            
-        if (diffDays === 0) return "Aujourd'hui";
-        if (diffDays === 1) return "Hier";
-        if (diffDays < 7) return `Il y a ${diffDays} jours`;
-        if (diffDays < 30) return `Il y a ${Math.floor(diffDays / 7)} semaine${Math.floor(diffDays / 7) > 1 ? 's' : ''}`;
-            
-        return date.toLocaleDateString('fr-FR', { 
-            year: 'numeric', 
-            month: 'long', 
-            day: 'numeric' 
-        });
-    }
-        
-    // ========== FONCTIONS BLOG ==========
-        
-    // Validation du formulaire blog
-    function validateBlogForm() {
-        const fields = [
-            { id: 'titre', message: 'Le titre est obligatoire' },
-            { id: 'contenu', message: 'Le contenu est obligatoire' },
-            { id: 'auteur', message: 'Le nom de l\'auteur est obligatoire' },
-            { id: 'categorie', message: 'Veuillez sélectionner une catégorie' }
-        ];
-            
-        let isValid = true;
-            
-        fields.forEach(field => {
-            const element = document.getElementById(field.id);
-            if (!element) {
-                console.warn(`Élément ${field.id} non trouvé`);
-                return;
-            }
-                
-            const formGroup = element.closest('.form-group');
-            const errorElement = formGroup ? formGroup.querySelector('.form-error') : null;
-                
-            if (!element.value.trim()) {
-                if (formGroup) formGroup.classList.add('error');
-                if (errorElement) errorElement.textContent = field.message;
-                isValid = false;
-            } else {
-                if (formGroup) formGroup.classList.remove('error');
-                if (errorElement) errorElement.textContent = '';
-            }
-        });
-            
-        // Validation spéciale pour l'URL d'image
-        const imageUrl = document.getElementById('image-url');
-        if (imageUrl) {
-            const imageFormGroup = imageUrl.closest('.form-group');
-            const imageErrorElement = imageFormGroup ? imageFormGroup.querySelector('.form-error') : null;
-                
-            if (imageUrl.value && !isValidUrl(imageUrl.value)) {
-                if (imageFormGroup) imageFormGroup.classList.add('error');
-                if (imageErrorElement) imageErrorElement.textContent = 'URL d\'image invalide';
-                isValid = false;
-            } else {
-                if (imageFormGroup) imageFormGroup.classList.remove('error');
-                if (imageErrorElement) imageErrorElement.textContent = '';
-            }
-        }
-            
-        return isValid;
-    }
-        
-    // Fonction pour basculer l'affichage du formulaire admin blog
-    function toggleBlogAdmin() {
-        const form = document.getElementById('article-form');
-        const button = document.querySelector('.blog-admin-toggle');
-            
-        if (!form || !button) {
-            console.error('Éléments du formulaire blog non trouvés');
-            return;
-        }
-            
-        if (form.classList.contains('active')) {
-            form.classList.remove('active');
-            button.innerHTML = '<i class="fas fa-plus"></i> Ajouter un article';
-            // Réinitialiser les erreurs de validation
-            form.querySelectorAll('.form-group').forEach(group => {
-                group.classList.remove('error');
-                const errorEl = group.querySelector('.form-error');
-                if (errorEl) errorEl.textContent = '';
-            });
-        } else {
-            form.classList.add('active');
-            button.innerHTML = '<i class="fas fa-times"></i> Fermer';
-        }
-    }
-        
-    // Fonction pour créer une carte d'article
-    function createArticleCard(article, index) {
-        const overlayClass = overlayColors[index % overlayColors.length];
-        const imageUrl = article.image_url || `https://picsum.photos/400/300?random=${article.id}`;
-            
-        // Limiter l'extrait à 150 caractères proprement
-        const excerpt = article.contenu.length > 150 
-            ? article.contenu.substring(0, 150).trim() + '...' 
-            : article.contenu;
-            
-        return `
-            <div class="card" data-article-id="${article.id}">
-                <div class="card__image">
-                    <img src="${imageUrl}" alt="${article.titre}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300/667eea/white?text=Image+indisponible'">
-                    <div class="card__overlay card__overlay--${overlayClass}">
-                        <div class="card__overlay-content">
-                            <ul class="card__meta">
-                                <li><a href="#0"><i class="fa fa-tag"></i> ${article.categorie}</a></li>
-                                <li><a href="#0"><i class="fa fa-clock-o"></i> ${formatDate(article.date_publication)}</a></li>
-                            </ul>
-                            <a href="#0" class="card__title">${article.titre}</a>
-                            <ul class="card__meta card__meta--last">
-                                <li><a href="#0"><i class="fa fa-user"></i> ${article.auteur}</a></li>
-                                <li><a href="#0"><i class="fa fa-share"></i> Partager</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="card__content">
-                    <p class="card__excerpt">${excerpt}</p>
-                    <a href="#0" class="card__read-more">Lire la suite <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-        `;
-    }
-        
-    // Fonction pour charger les articles depuis Supabase
-    async function chargerArticles(forceRefresh = false) {
-        // Vérifier le cache
-        if (!forceRefresh && articlesCache && lastArticlesCacheTime && 
-            (Date.now() - lastArticlesCacheTime) < CACHE_DURATION) {
-            afficherArticles(articlesCache);
-            return;
-        }
-            
-        try {
-            const loadingEl = document.getElementById('loading');
-            const errorEl = document.getElementById('error');
-                
-            if (loadingEl) loadingEl.style.display = 'block';
-            if (errorEl) errorEl.style.display = 'none';
-                
-            const { data, error } = await supabaseClient
-                .from('articles')
-                .select('*')
-                .order('date_publication', { ascending: false });
-                
-            if (error) throw error;
-                
-            // Mettre à jour le cache
-            articlesCache = data;
-            lastArticlesCacheTime = Date.now();
-                
-            afficherArticles(data);
-                
-        } catch (error) {
-            console.error('Erreur lors du chargement des articles:', error);
-            const errorMessageEl = document.getElementById('error-message');
-            const errorEl = document.getElementById('error');
-                
-            if (errorMessageEl) {
-                errorMessageEl.textContent = 'Impossible de charger les articles. Vérifiez votre connexion et réessayez.';
-            }
-            if (errorEl) errorEl.style.display = 'block';
-        } finally {
-            const loadingEl = document.getElementById('loading');
-            if (loadingEl) loadingEl.style.display = 'none';
-        }
-    }
-        
-    // Fonction pour afficher les articles
-    function afficherArticles(articles) {
-        const container = document.getElementById('blog-container');
-        if (!container) return;
-            
-        if (!articles || articles.length === 0) {
-            container.innerHTML = `
-                <div class="empty-state">
-                    <i class="fas fa-newspaper" style="font-size: 3rem; margin-bottom: 1rem; color: #cbd5e0;"></i>
-                    <h3>Aucun article publié</h3>
-                    <p>Soyez le premier à publier un article !</p>
-                </div>
-            `;
-            return;
-        }
-            
-        // Utiliser DocumentFragment pour de meilleures performances
-        const fragment = document.createDocumentFragment();
-        const tempDiv = document.createElement('div');
-            
-        articles.forEach((article, index) => {
-            tempDiv.innerHTML = createArticleCard(article, index);
-            fragment.appendChild(tempDiv.firstElementChild);
-        });
-            
-        container.innerHTML = '';
-        container.appendChild(fragment);
-    }
-        
-    // Fonction pour ajouter un article à la liste sans recharger
-    function ajouterArticleALaListe(nouvelArticle) {
-        if (articlesCache) {
-            articlesCache.unshift(nouvelArticle);
-            afficherArticles(articlesCache);
-        }
-    }
-        
-    // ========== FONCTIONS TÉMOIGNAGES ==========
-        
-    // Validation du formulaire témoignage
-    function validateTestimonialForm() {
-        const fields = [
-            { id: 'client-nom', message: 'Le nom du client est obligatoire' }, 
-            { id: 'client-avis', message: 'Le témoignage est obligatoire' },
-            { id: 'client-note', message: 'Veuillez sélectionner une note' }
-        ];
-            
-        let isValid = true;
-            
-        fields.forEach(field => {
-            const element = document.getElementById(field.id);
-            if (!element) {
-                console.warn(`Élément ${field.id} non trouvé`);
-                return;
-            }
-                
-            const formGroup = element.closest('.form-group');
-            const errorElement = formGroup ? formGroup.querySelector('.form-error') : null;
-                
-            if (!element.value.trim()) {
-                if (formGroup) formGroup.classList.add('error');
-                if (errorElement) errorElement.textContent = field.message;
-                isValid = false;
-            } else {
-                if (formGroup) formGroup.classList.remove('error');
-                if (errorElement) errorElement.textContent = '';
-            }
-        });
-            
-        return isValid;
-    }
-        
-    // Fonction pour basculer l'affichage du formulaire admin témoignages
-    function toggleTestimonialAdmin() {
-        const form = document.getElementById('temoignage-form');
-        const button = document.querySelector('.testimonial-admin-toggle');
-            
-        if (!form || !button) {
-            console.error('Éléments du formulaire témoignage non trouvés');
-            return;
-        }
-            
-        if (form.classList.contains('active')) {
-            form.classList.remove('active');
-            button.innerHTML = '<i class="fas fa-plus"></i> Ajouter un témoignage';
-            // Réinitialiser les erreurs de validation
-            form.querySelectorAll('.form-group').forEach(group => {
-                group.classList.remove('error');
-                const errorEl = group.querySelector('.form-error');
-                if (errorEl) errorEl.textContent = '';
-            });
-        } else {
-            form.classList.add('active');
-            button.innerHTML = '<i class="fas fa-times"></i> Fermer';
-        }
-    }
-        
-    // Fonction pour générer les étoiles
-    function generateStars(rating) {
-        let stars = '';
-        for (let i = 1; i <= 5; i++) {
-            if (i <= rating) {
-                stars += '<span class="star">★</span>';
-            } else {
-                stars += '<span class="star empty">☆</span>';
-            }
-        }
-        return stars;
-    }
-        
-    // Fonction pour créer une carte de témoignage
-    function createTestimonialCard(temoignage, index) {
-        return `
-            <div class="testimonial-card" data-testimonial-id="${temoignage.id}">
-                <div class="testimonial-header">
-                    <div class="client-info">
-                        <h4>${temoignage.nom}</h4>
-                        <div class="client-rating">
-                            ${generateStars(temoignage.note)}
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-content">
-                    "${temoignage.avis}"
-                </div>
-                <div class="testimonial-date">
-                    ${formatDate(temoignage.date_creation)}
-                </div>
-            </div>
-        `;
-    }
-        
-    // Fonction pour charger les témoignages depuis Supabase
-    async function chargerTemoignages(forceRefresh = false) {
-        // Vérifier le cache
-        if (!forceRefresh && temoignagesCache && lastTemoignagesCacheTime && 
-            (Date.now() - lastTemoignagesCacheTime) < CACHE_DURATION) {
-            afficherTemoignages(temoignagesCache);
-            return;
-        }
-            
-        try {
-            const loadingEl = document.getElementById('temoignages-loading');
-            const errorEl = document.getElementById('temoignages-error');
-                
-            if (loadingEl) loadingEl.style.display = 'block';
-            if (errorEl) errorEl.style.display = 'none';
-                
-            const { data, error } = await supabaseClient
-                .from('temoignages')
-                .select('*')
-                .order('date_creation', { ascending: false });
-                
-            if (error) throw error;
-                
-            // Mettre à jour le cache
-            temoignagesCache = data;
-            lastTemoignagesCacheTime = Date.now();
-                
-            afficherTemoignages(data);
-                
-        } catch (error) {
-            console.error('Erreur lors du chargement des témoignages:', error);
-            const errorMessageEl = document.getElementById('temoignages-error-message');
-            const errorEl = document.getElementById('temoignages-error');
-                
-            if (errorMessageEl) {
-                errorMessageEl.textContent = 'Impossible de charger les témoignages. Vérifiez votre connexion et réessayez.';
-            }
-            if (errorEl) errorEl.style.display = 'block';
-        } finally {
-            const loadingEl = document.getElementById('temoignages-loading');
-            if (loadingEl) loadingEl.style.display = 'none';
-        }
-    }
-        
-    // Fonction pour afficher les témoignages
-    function afficherTemoignages(temoignages) {
-        const container = document.getElementById('temoignages-list');
-        if (!container) return;
-            
-        if (!temoignages || temoignages.length === 0) {
-            container.innerHTML = `
-                <div class="empty-state">
-                    <i class="fas fa-comments" style="font-size: 3rem; margin-bottom: 1rem; color: #cbd5e0;"></i>
-                    <h3>Aucun témoignage pour le moment</h3>
-                    <p>Soyez le premier à partager votre expérience !</p>
-                </div>
-            `;
-            return;
-        }
-            
-        // Utiliser DocumentFragment pour de meilleures performances
-        const fragment = document.createDocumentFragment();
-        const tempDiv = document.createElement('div');
-            
-        temoignages.forEach((temoignage, index) => {
-            tempDiv.innerHTML = createTestimonialCard(temoignage, index);
-            fragment.appendChild(tempDiv.firstElementChild);
-        });
-            
-        container.innerHTML = '';
-        container.appendChild(fragment);
-    }
-        
-    // Fonction pour ajouter un témoignage à la liste sans recharger
-    function ajouterTemoignageALaListe(nouveauTemoignage) {
-        if (temoignagesCache) {
-            temoignagesCache.unshift(nouveauTemoignage);
-            afficherTemoignages(temoignagesCache);
-        }
-    }
-        
-    // ========== INITIALISATION ET EVENT LISTENERS ==========
-        
-    // Gestion du formulaire d'ajout d'article
-    function initBlogForm() {
-        const blogForm = document.getElementById('article-form');
-        if (!blogForm) {
-            console.warn('Formulaire article non trouvé');
-            return;
-        }
-            
-        blogForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            console.log('Soumission du formulaire blog');
-                
-            if (!validateBlogForm()) {
-                showNotification('Veuillez corriger les erreurs dans le formulaire', 'error');
-                return;
-            }
-                
-            const submitBtn = blogForm.querySelector('.submit-btn');
-            const originalText = submitBtn.innerHTML;
-                
-            try {
-                // Désactiver le bouton pendant l'envoi
-                submitBtn.disabled = true;
-                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Publication...';
-                
-                const formData = {
-                    titre: document.getElementById('titre').value.trim(),
-                    contenu: document.getElementById('contenu').value.trim(),
-                    auteur: document.getElementById('auteur').value.trim(),
-                    image_url: document.getElementById('image-url').value.trim() || null,
-                    categorie: document.getElementById('categorie').value,
-                    date_publication: new Date().toISOString()
-                };
-                
-                console.log('Données à envoyer:', formData);
-                
-                const { data, error } = await supabaseClient
-                    .from('articles')
-                    .insert([formData])
-                    .select()
-                    .single();
-                
-                if (error) throw error;
-                
-                showNotification('Article publié avec succès !', 'success');
-                blogForm.reset();
-                toggleBlogAdmin();
-                
-                // Ajouter l'article à la liste sans recharger toute la page
-                ajouterArticleALaListe(data);
-                
-            } catch (error) {
-                console.error('Erreur lors de la publication:', error);
-                showNotification('Erreur lors de la publication. Réessayez.', 'error');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalText;
-            }
-        });
-    }
-        
-    // Gestion du formulaire d'ajout de témoignage
-    function initTestimonialForm() {
-        const testimonialForm = document.getElementById('temoignage-form');
-        if (!testimonialForm) {
-            console.warn('Formulaire témoignage non trouvé');
-            return;
-        }
-            
-        testimonialForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            console.log('Soumission du formulaire témoignage');
-                
-            if (!validateTestimonialForm()) {
-                showNotification('Veuillez corriger les erreurs dans le formulaire', 'error');
-                return;
-            }
-                
-            const submitBtn = testimonialForm.querySelector('.submit-btn');
-            const originalText = submitBtn.innerHTML;
-                
-            try {
-                // Désactiver le bouton pendant l'envoi
-                submitBtn.disabled = true;
-                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
-                
-                const formData = {
-                    nom: document.getElementById('client-nom').value.trim(),
-                    avis: document.getElementById('client-avis').value.trim(),                        note: parseInt(document.getElementById('client-note').value),
-                    date_creation: new Date().toISOString()
-                };
-                
-                console.log('Données témoignage à envoyer:', formData);
-                
-                const { data, error } = await supabaseClient
-                    .from('temoignages')
-                    .insert([formData])
-                    .select()
-                    .single();
-                
-                if (error) throw error;
-                
-                showNotification('Témoignage ajouté avec succès ! Merci pour votre retour.', 'success');
-                testimonialForm.reset();
-                toggleTestimonialAdmin();
-                
-                // Ajouter le témoignage à la liste sans recharger toute la page
-                ajouterTemoignageALaListe(data);
-                
-            } catch (error) {
-                console.error('Erreur lors de l\'ajout du témoignage:', error);
-                showNotification('Erreur lors de l\'envoi. Réessayez.', 'error');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalText;
-            }
-        });
-    }
-        
-    // Gestion des erreurs d'images
-    document.addEventListener('error', (e) => {
-        if (e.target.tagName === 'IMG') {
-            e.target.src = 'https://via.placeholder.com/400x300/667eea/white?text=Image+indisponible';
-        }
-    }, true);
-        
-    // Chargement initial et initialisation
-    document.addEventListener('DOMContentLoaded', () => {
-        console.log('DOM chargé, initialisation...');
-            
-        // Charger les données
-        chargerArticles();
-        chargerTemoignages();
-            
-        // Initialiser les formulaires
-        initBlogForm();
-        initTestimonialForm();
-            
-        console.log('Initialisation terminée');
-    });
-        
-    // Rafraîchissement périodique (optionnel)
-    setInterval(() => {
-        if (document.visibilityState === 'visible') {
-            chargerArticles();
-            chargerTemoignages();
-        }
-    }, 5 * 60 * 1000); // Toutes les 5 minutes si la page est visible
-        
-    // Exposer les fonctions nécessaires globalement
-    window.toggleBlogAdmin = toggleBlogAdmin;
-    window.toggleTestimonialAdmin = toggleTestimonialAdmin;
-</script>
-    
+  <aside aria-label="Commande rapide">
+    <a class="fab" href="https://wa.me/243975412676?text=Bonjour%20Tata%20L%C3%A9o%2C%20j%E2%80%99aimerais%20passer%20une%20commande%20%F0%9F%99%82" target="_blank" rel="noopener noreferrer" aria-label="Commander sur WhatsApp">
+    <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+  </a>
+  </aside>
+
+  <!-- Article du blog (dialogue natif : focus, Échap et arrière-plan gérés par le navigateur) -->
+  <dialog id="article-dialog" class="article-dialog" aria-labelledby="article-title">
+    <div class="article-bar">
+      <button id="article-share" class="btn btn-small btn-outline" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg> Partager
+      </button>
+      <button id="article-close" class="icon-btn" type="button" aria-label="Fermer l'article">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div id="article-media"></div>
+    <div class="article-content">
+      <p class="article-meta"><span id="article-category"></span> <span id="article-date"></span></p>
+      <h2 id="article-title">Article</h2>
+      <p class="article-author" id="article-author"></p>
+      <div id="article-body"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

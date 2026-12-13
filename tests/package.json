@@ -1,0 +1,17 @@
+{
+  "name": "tata-leo-tests",
+  "private": true,
+  "type": "module",
+  "description": "Tests du site Tata Léo (le site lui-même n'a pas d'étape de build).",
+  "scripts": {
+    "test:unit": "node --test unit.test.mjs",
+    "test:e2e": "node e2e.test.mjs",
+    "test:static": "node static.test.mjs",
+    "test": "npm run test:static && npm run test:unit && npm run test:e2e"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "html-validate": "^9.0.0",
+    "playwright": "1.63.0"
+  }
+}

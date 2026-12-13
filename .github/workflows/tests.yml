@@ -1,0 +1,24 @@
+name: Tests
+on:
+  push:
+  pull_request:
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Installer les dépendances de test
+        run: npm ci
+        working-directory: tests
+      - name: Installer Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: tests
+      - name: Lancer les tests (statique, unitaires, navigateur)
+        run: npm test
+        working-directory: tests
